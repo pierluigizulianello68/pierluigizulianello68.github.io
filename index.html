@@ -1,0 +1,345 @@
+<!-- prova --><!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierluigi Zulianello</title>
+<meta name="description" content="Biglietto da visita digitale di Pierluigi Zulianello: contatti, ruoli attuali e percorso professionale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE formale, sobrio: un biglietto da visita di un dirigente
+   IDEA il biglietto stampato in tipografia, appoggiato su un piano di cemento
+   PICTURE il biglietto stesso, con QR inquadrabile; sotto, la carriera su scala temporale reale
+   COLOUR cemento #d8d8d4, bianco, nero; giallo #ffe600 solo su "Salva contatto"
+   TYPE Hanken Grotesk 500/700 + Hanken Grotesk 400
+   LAYOUT laptop: biglietto a due colonne (dati | QR); telefono: nome, azioni, QR in colonna */
+:root{color-scheme:light dark;--bg:light-dark(#d8d8d4,#1a1a19);--card:light-dark(#ffffff,#242422);--ink:light-dark(#111111,#f1f1ec);--mute:light-dark(#55554f,#a9a9a2);--line:light-dark(#cfcfca,#3a3a37);--plane:light-dark(#ecece8,#2c2c29);--y:#ffe600;--yi:#111111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.card{background:var(--card);border-radius:6px;box-shadow:0 1px 0 var(--line),0 22px 40px -28px rgba(0,0,0,.45);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);overflow:hidden;animation:lift .6s ease-out both}
+@keyframes lift{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.id{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:22px}
+.name{font-size:clamp(36px,5.4vw,52px);text-wrap:balance}
+.role{font-size:17px;font-weight:500;margin:10px 0 0;max-width:34em}
+.where{color:var(--mute);margin:6px 0 0;font-size:15px}
+.acts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.acts li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.acts .k{color:var(--mute);font-size:14px}
+.acts .v{font-weight:500;overflow-wrap:anywhere}
+.acts .todo{color:var(--mute);font-weight:400;font-style:italic}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:500;font-size:15px;background:transparent;cursor:pointer;white-space:nowrap}
+.go:hover{background:var(--ink);color:var(--card)}
+.go[hidden]{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.save{background:var(--y);color:var(--yi);border-color:var(--y);font-weight:700}
+.save:hover{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin:0;min-height:1.4em}
+.qr{background:var(--plane);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:14px;align-items:stretch;justify-content:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.tabs button{min-height:44px;border:0;background:transparent;cursor:pointer;font-size:15px;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--card)}
+.code{background:#fff;border-radius:4px;padding:14px;aspect-ratio:1;width:100%;max-width:300px;margin:0 auto;display:grid;place-items:center}
+.code svg{width:100%;height:100%;display:block}
+.code p{color:#55554f;font-size:14px;text-align:center;margin:0}
+.cap{font-size:14px;color:var(--mute);margin:0;text-align:center}
+.qr .row{justify-content:center}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}.acts li{grid-template-columns:minmax(0,1fr) auto}.acts .k{grid-column:1/-1;margin-bottom:-8px}}
+</style>
+<header class="band">
+  <div class="wrap">
+    <article class="card" aria-label="Biglietto da visita">
+      <div class="id">
+        <div>
+          <h1 class="name">Pierluigi Zulianello</h1>
+          <p class="role">Presidente di consorzi e cooperative sociali · Amministratore · Revisore contabile e della sostenibilità</p>
+          <p class="where">Venezia, Veneto</p>
+        </div>
+        <ul class="acts">
+          <li><span class="k">Telefono</span><span class="v" id="tel-v"></span><span class="row"><a class="go" id="tel-a" href="#" hidden>Chiama</a><a class="go" id="wa-a" href="#" hidden>WhatsApp</a></span></li>
+          <li><span class="k">Email</span><span class="v" id="mail-v"></span><a class="go" id="mail-a" href="#" hidden>Scrivi</a></li>
+          <li><span class="k">LinkedIn</span><span class="v">pierluigi-zulianello</span><a class="go" id="li-a" href="https://www.linkedin.com/in/pierluigi-zulianello-1b5b6b433" target="_blank" rel="noopener">Apri</a></li>
+        </ul>
+        <div>
+          <div class="row">
+            <button class="go save" id="save" type="button" hidden>Salva contatto</button>
+            <button class="go" id="copy" type="button">Copia i contatti</button>
+          </div>
+          <p class="note" id="note" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <aside class="qr" aria-label="Codice QR">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="t-page" aria-selected="true">Questa pagina</button>
+          <button type="button" role="tab" id="t-vcf" aria-selected="false">Contatto</button>
+        </div>
+        <div class="code" id="code"><p>Preparazione del codice…</p></div>
+        <p class="cap" id="cap">Inquadralo con la fotocamera del telefono per aprire questo biglietto.</p>
+        <div class="row"><button class="go" id="png" type="button">Scarica il QR (PNG)</button></div>
+      </aside>
+    </article>
+  </div>
+</header>
+
+<style>
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.sec h2{font-size:clamp(26px,3vw,34px);text-wrap:balance}
+.sec .lead{color:var(--mute);margin:10px 0 0}
+.now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.now div{background:var(--card);padding:18px 20px}
+.now h3{font-size:19px;letter-spacing:-.01em}
+.now p{margin:6px 0 0;font-size:15px}
+.now span{display:block;color:var(--mute);font-size:14px;margin-top:8px}
+@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr)}.now{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" aria-labelledby="h-now">
+  <div class="wrap sec">
+    <div>
+      <h2 id="h-now">Ruoli attuali</h2>
+      <p class="lead">Oltre trent’anni tra revisione, finanza d’impresa e direzione generale, oggi al servizio della cooperazione sociale e del terzo settore.</p>
+    </div>
+    <div class="now">
+      <div><h3>Presidente</h3><p>Consorzio Itinera, Una Coop Sociale, Medì Mutua, Consorzio Sintonia</p><span>dal 2026</span></div>
+      <div><h3>Amministratore</h3><p>IPSOFT, Codess Sanità</p><span>in corso</span></div>
+      <div><h3>Management Consultant</h3><p>Consorzio Itinera: strategia, sostenibilità, innovazione, amministrazione e finanza</p><span>dal 2025</span></div>
+      <div><h3>Presidente</h3><p>Fondazione Fratelli Zulianello ONLUS</p><span>dal 2021</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{background:var(--card);border-radius:6px;padding:clamp(16px,3vw,28px)}
+.axis,.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}
+.axis{font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.ticks{position:relative;height:1.4em}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.bar{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar:last-child{border-bottom:0}
+.who b{display:block;font-weight:500;font-size:15px;line-height:1.3}
+.who small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.track{position:relative;height:22px;background:var(--plane);border-radius:3px}
+.fill{position:absolute;top:0;bottom:0;background:var(--ink);border-radius:3px}
+.fill.on{background:repeating-linear-gradient(135deg,var(--ink) 0 6px,color-mix(in srgb,var(--ink) 70%,var(--card)) 6px 9px)}
+.yrs{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.axis{display:none}.bar{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="band" aria-labelledby="h-tl" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="h-tl" style="font-size:clamp(26px,3vw,34px);margin-bottom:18px">Percorso professionale, dal 1995 a oggi</h2>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<style>
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.edu div{border-top:2px solid var(--ink);padding-top:12px}
+.edu h3{font-size:18px;letter-spacing:-.01em}
+.edu p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.skills li{border:1px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" aria-labelledby="h-sk" style="padding-top:0">
+  <div class="wrap sec">
+    <h2 id="h-sk">Competenze</h2>
+    <ul class="skills">
+      <li>Amministrazione, finanza e controllo</li>
+      <li>Budget e bilanci</li>
+      <li>Pianificazione strategica e organizzativa</li>
+      <li>Sostenibilità e responsabilità sociale</li>
+      <li>Revisione contabile</li>
+      <li>Gare e appalti pubblici</li>
+      <li>Risorse umane e relazioni sindacali</li>
+      <li>Rapporti con istituti di credito</li>
+      <li>Turismo e terzo settore</li>
+    </ul>
+  </div>
+</section>
+<section class="band" aria-labelledby="h-edu" style="padding-top:0">
+  <div class="wrap sec">
+    <h2 id="h-edu">Formazione</h2>
+    <div class="edu">
+      <div><h3>Laurea in Economia Aziendale</h3><p>Università Ca’ Foscari Venezia. Tesi sull’economia di un’associazione non profit: il caso “La Nostra Famiglia”.</p></div>
+      <div><h3>Revisore contabile e della sostenibilità</h3><p>Ministero dell’Economia e delle Finanze</p></div>
+      <div><h3>Diploma di Perito Elettrotecnico</h3><p>Istituto Tecnico</p></div>
+    </div>
+  </div>
+</section>
+<footer class="band" style="padding-top:0">
+  <div class="wrap">Pierluigi Zulianello · Venezia · <a href="https://www.linkedin.com/in/pierluigi-zulianello-1b5b6b433" target="_blank" rel="noopener">Profilo LinkedIn</a></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+/* ============================================================
+   DATI DI CONTATTO — compila solo queste righe
+   telefono: formato internazionale, es. "+39 347 123 4567"
+   email:    es. "nome@dominio.it"
+   url:      indirizzo pubblico di questa pagina (per il QR)
+   ============================================================ */
+const PROFILO = {
+  nome: "Pierluigi",
+  cognome: "Zulianello",
+  telefono: "+39 335 664 6396",
+  email: "pierluigi.zulianello.tm@gmail.com",
+  url: "https://pierluigizulianello68.github.io/",
+  titolo: "Presidente",
+  azienda: "Consorzio Itinera",
+  citta: "Venezia",
+  regione: "Veneto",
+  linkedin: "https://www.linkedin.com/in/pierluigi-zulianello-1b5b6b433"
+};
+
+const $ = id => document.getElementById(id);
+const inArtifact = !!window.claude;
+const pageUrl = PROFILO.url || (inArtifact || location.protocol === "file:" ? "" : location.href.split("#")[0]);
+const telDigits = PROFILO.telefono.replace(/[^\d+]/g, "");
+const fullName = PROFILO.nome + " " + PROFILO.cognome;
+
+function setContact(v, a, value, href, label) {
+  if (value) { $(v).textContent = value; $(a).href = href; $(a).hidden = false; }
+  else { $(v).textContent = label; $(v).classList.add("todo"); }
+}
+setContact("tel-v", "tel-a", PROFILO.telefono, "tel:" + telDigits, "da inserire");
+setContact("mail-v", "mail-a", PROFILO.email, "mailto:" + PROFILO.email, "da inserire");
+if (telDigits) { $("wa-a").href = "https://wa.me/" + telDigits.replace("+", ""); $("wa-a").hidden = false; $("wa-a").target = "_blank"; $("wa-a").rel = "noopener"; }
+
+const esc = s => String(s).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1");
+function vcard() {
+  const L = ["BEGIN:VCARD", "VERSION:3.0",
+    "N:" + esc(PROFILO.cognome) + ";" + esc(PROFILO.nome) + ";;;",
+    "FN:" + esc(fullName),
+    "TITLE:" + esc(PROFILO.titolo),
+    "ORG:" + esc(PROFILO.azienda)];
+  if (telDigits) L.push("TEL;TYPE=CELL:" + telDigits);
+  if (PROFILO.email) L.push("EMAIL;TYPE=INTERNET:" + PROFILO.email);
+  L.push("ADR;TYPE=WORK:;;;" + esc(PROFILO.citta) + ";" + esc(PROFILO.regione) + ";;Italia");
+  L.push("URL:" + PROFILO.linkedin);
+  if (pageUrl) L.push("URL:" + pageUrl);
+  L.push("END:VCARD");
+  return L.join("\r\n");
+}
+
+let mode = "page", lastSvg = "", canSave = true;
+function qrSvg(text) {
+  const q = qrcode(0, "M");
+  q.addData(unescape(encodeURIComponent(text)));
+  q.make();
+  const n = q.getModuleCount(), m = 2, s = n + m * 2;
+  let d = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + s + " " + s + '" shape-rendering="crispEdges" role="img" aria-label="Codice QR"><rect width="' + s + '" height="' + s + '" fill="#fff"/><path d="' + d + '" fill="#111"/></svg>';
+}
+function drawQR() {
+  $("t-page").setAttribute("aria-selected", mode === "page");
+  $("t-vcf").setAttribute("aria-selected", mode === "vcf");
+  if (typeof qrcode !== "function") { $("code").innerHTML = "<p>Il generatore del QR non si è caricato. Ricarica la pagina.</p>"; $("png").hidden = true; return; }
+  if (mode === "page" && !pageUrl) {
+    lastSvg = ""; $("png").hidden = true;
+    $("code").innerHTML = "<p>Il QR di questa pagina comparirà appena sarà impostato il suo indirizzo pubblico.</p>";
+    $("cap").textContent = "Intanto puoi usare il QR “Contatto”.";
+    return;
+  }
+  lastSvg = qrSvg(mode === "page" ? pageUrl : vcard());
+  $("code").innerHTML = lastSvg;
+  $("png").hidden = !canSave;
+  $("cap").textContent = mode === "page"
+    ? "Inquadralo con la fotocamera del telefono per aprire questo biglietto."
+    : "Inquadralo per aggiungere subito il contatto in rubrica, anche senza internet.";
+}
+$("t-page").addEventListener("click", () => { mode = "page"; drawQR(); });
+$("t-vcf").addEventListener("click", () => { mode = "vcf"; drawQR(); });
+
+function note(t) { $("note").textContent = t; }
+
+let downloads = null;
+async function saveFile(name, blob) {
+  if (inArtifact) {
+    if (!downloads) { note("Il salvataggio di file non è disponibile in questa vista."); return; }
+    try { await downloads.save({ filename: name, data: blob }); note("File salvato."); }
+    catch (e) { note(e && e.code === "declined" ? "Salvataggio annullato." : "Non è stato possibile salvare il file qui."); }
+    return;
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+$("png").addEventListener("click", () => {
+  if (!lastSvg) return;
+  const img = new Image(), size = 1200;
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = c.height = size;
+    const x = c.getContext("2d"); x.imageSmoothingEnabled = false;
+    x.drawImage(img, 0, 0, size, size);
+    c.toBlob(b => saveFile("QR " + (mode === "page" ? "pagina" : "contatto") + " Zulianello.png", b), "image/png");
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(lastSvg);
+});
+
+if (!inArtifact) {
+  $("save").hidden = false;
+  $("save").addEventListener("click", () => {
+    saveFile("Pierluigi Zulianello.vcf", new Blob([vcard()], { type: "text/vcard;charset=utf-8" }));
+    note("Apri il file scaricato per aggiungere il contatto in rubrica.");
+  });
+}
+
+$("copy").addEventListener("click", async () => {
+  const t = [fullName, "Presidente · Amministratore · Revisore contabile e della sostenibilità",
+    PROFILO.telefono && "Tel. " + PROFILO.telefono, PROFILO.email && "Email " + PROFILO.email,
+    "LinkedIn " + PROFILO.linkedin, pageUrl].filter(Boolean).join("\n");
+  try { await navigator.clipboard.writeText(t); note("Contatti copiati negli appunti."); }
+  catch (e) { note("Copia non riuscita: seleziona e copia il testo a mano."); }
+});
+
+const ROLES = [
+  { r: "Auditor", o: "Reconta Ernst & Young", a: 1995, b: 2000 },
+  { r: "Financial Director", o: "Veneta Cucine S.p.A.", a: 2000, b: 2007 },
+  { r: "Business Manager", o: "Gruppo SME", a: 2007, b: 2013 },
+  { r: "Chief Executive Officer", o: "Universal Srl, Gruppo Veneta Cucine", a: 2013, b: 2015 },
+  { r: "General Manager", o: "R.T.A. Santo Stefano, Bibione", a: 2015, b: 2018 },
+  { r: "Direttore amministrativo", o: "PromoTurismoFVG", a: 2018, b: 2023 },
+  { r: "Presidente", o: "Fondazione Fratelli Zulianello ONLUS", a: 2021, b: null },
+  { r: "Direttore Generale", o: "Bibione Spiaggia Srl", a: 2023, b: 2025 },
+  { r: "Management Consultant", o: "Consorzio Itinera", a: 2025, b: null },
+  { r: "Presidente", o: "Consorzio Itinera e altri enti", a: 2026, b: null }
+];
+const Y0 = 1995, Y1 = new Date().getFullYear() + 1;
+const pct = y => ((y - Y0) / (Y1 - Y0) * 100).toFixed(2);
+const ticks = [1995, 2000, 2005, 2010, 2015, 2020, 2025].map(y => '<span style="left:' + pct(y) + '%">' + y + "</span>").join("");
+$("tl").innerHTML = '<div class="axis"><span>Ruolo</span><div class="ticks">' + ticks + "</div></div>" +
+  ROLES.map(x => {
+    const end = x.b || Y1, left = +pct(x.a), w = Math.max(+pct(end) - left, 1.2);
+    const label = x.a + "–" + (x.b || "oggi");
+    const right = left + w > 78;
+    const pos = right ? "right:" + (100 - left + 1).toFixed(2) + "%" : "left:" + (left + w + 1).toFixed(2) + "%";
+    return '<div class="bar"><div class="who"><b>' + x.r + "</b><small>" + x.o + '</small></div><div class="track"><div class="fill' + (x.b ? "" : " on") + '" style="left:' + left + "%;width:" + w.toFixed(2) + '%"></div><span class="yrs" style="' + pos + '">' + label + "</span></div></div>";
+  }).join("");
+
+drawQR();
+if (inArtifact && window.claude.use) {
+  window.claude.use("downloads").then(d => { downloads = d; if (!d) { canSave = false; $("png").hidden = true; } }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>
