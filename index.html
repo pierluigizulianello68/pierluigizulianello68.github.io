@@ -9,14 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE formale, sobrio: un biglietto da visita di un dirigente
-   IDEA il biglietto stampato in tipografia, appoggiato su un piano di cemento
-   PICTURE il biglietto stesso, con QR inquadrabile; sotto, la carriera su scala temporale reale
-   COLOUR cemento #d8d8d4, bianco, nero; giallo #ffe600 solo su "Salva contatto"
+/* VOICE formale, sobrio: il biglietto da visita del Presidente di Consorzio Itinera
+   IDEA la firma email Itinera trasformata in biglietto: nome, logo, carica e ente in blu, contatti in nero
+   COLOUR blu Itinera #1631c6 (dal logo), bianco, nero; piano grigio chiaro
    TYPE Hanken Grotesk 500/700 + Hanken Grotesk 400
-   LAYOUT laptop: biglietto a due colonne (dati | QR); telefono: nome, azioni, QR in colonna */
-:root{color-scheme:light dark;--bg:light-dark(#d8d8d4,#1a1a19);--card:light-dark(#ffffff,#242422);--ink:light-dark(#111111,#f1f1ec);--mute:light-dark(#55554f,#a9a9a2);--line:light-dark(#cfcfca,#3a3a37);--plane:light-dark(#ecece8,#2c2c29);--y:#ffe600;--yi:#111111}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   LAYOUT laptop: biglietto a due colonne (firma | QR); telefono: firma, contatti, QR in colonna
+   IMMAGINE itinera-logo.png va caricata nella stessa cartella di index.html */
+:root{color-scheme:light;--bg:#e4e6ec;--card:#ffffff;--ink:#111111;--mute:#55565f;--line:#d3d6df;--plane:#eef1f8;--blu:#1631c6;--y:#1631c6;--yi:#ffffff}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -35,31 +34,32 @@ button{font:inherit;color:inherit}
 .card{background:var(--card);border-radius:6px;box-shadow:0 1px 0 var(--line),0 22px 40px -28px rgba(0,0,0,.45);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);overflow:hidden;animation:lift .6s ease-out both}
 @keyframes lift{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .id{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:22px}
-.name{font-size:clamp(36px,5.4vw,52px);text-wrap:balance}
-.role{font-size:17px;font-weight:500;margin:10px 0 0;max-width:34em}
-.where{color:var(--mute);margin:6px 0 0;font-size:15px}
+.name{font-size:clamp(32px,4.6vw,46px);text-wrap:balance;color:var(--blu)}
+.logo{display:block;width:clamp(170px,24vw,250px);height:auto;margin:16px 0 14px}
+.role{font-size:20px;font-weight:700;margin:0;color:var(--blu);line-height:1.25}
+.org{font-size:20px;font-weight:700;margin:2px 0 0;color:var(--blu);letter-spacing:.02em;line-height:1.25}
 .acts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .acts li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .acts .k{color:var(--mute);font-size:14px}
 .acts .v{font-weight:500;overflow-wrap:anywhere}
 .acts .todo{color:var(--mute);font-weight:400;font-style:italic}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:500;font-size:15px;background:transparent;cursor:pointer;white-space:nowrap}
-.go:hover{background:var(--ink);color:var(--card)}
+.go:hover{background:var(--blu);border-color:var(--blu);color:#fff}
 .go[hidden]{display:none}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .save{background:var(--y);color:var(--yi);border-color:var(--y);font-weight:700}
-.save:hover{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.save:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .note{font-size:13px;color:var(--mute);margin:0;min-height:1.4em}
 .qr{background:var(--plane);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:14px;align-items:stretch;justify-content:center}
-.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--blu);border-radius:4px;overflow:hidden}
 .tabs button{min-height:44px;border:0;background:transparent;cursor:pointer;font-size:15px;font-weight:500}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--card)}
+.tabs button[aria-selected=true]{background:var(--blu);color:#fff}
 .code{background:#fff;border-radius:4px;padding:14px;aspect-ratio:1;width:100%;max-width:300px;margin:0 auto;display:grid;place-items:center}
 .code svg{width:100%;height:100%;display:block}
 .code p{color:#55554f;font-size:14px;text-align:center;margin:0}
 .cap{font-size:14px;color:var(--mute);margin:0;text-align:center}
 .qr .row{justify-content:center}
-@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}.acts li{grid-template-columns:minmax(0,1fr) auto}.acts .k{grid-column:1/-1;margin-bottom:-8px}}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}.acts li{grid-template-columns:minmax(0,1fr) auto}.acts .k{grid-column:1/-1;margin-bottom:-8px}.acts .tel .v{white-space:nowrap}.acts .tel .row{grid-column:1/-1}}
 </style>
 <header class="band">
   <div class="wrap">
@@ -67,12 +67,14 @@ button{font:inherit;color:inherit}
       <div class="id">
         <div>
           <h1 class="name">Pierluigi Zulianello</h1>
-          <p class="role">Presidente di consorzi e cooperative sociali · Amministratore · Revisore contabile e della sostenibilità</p>
-          <p class="where">Venezia, Veneto</p>
+          <img class="logo" src="itinera-logo.png" alt="Itinera" width="960" height="310">
+          <p class="role">Presidente</p>
+          <p class="org">CONSORZIO ITINERA</p>
         </div>
         <ul class="acts">
-          <li><span class="k">Telefono</span><span class="v" id="tel-v"></span><span class="row"><a class="go" id="tel-a" href="#" hidden>Chiama</a><a class="go" id="wa-a" href="#" hidden>WhatsApp</a></span></li>
+          <li class="tel"><span class="k">Cel.</span><span class="v" id="tel-v"></span><span class="row"><a class="go" id="tel-a" href="#" hidden>Chiama</a><a class="go" id="wa-a" href="#" hidden>WhatsApp</a></span></li>
           <li><span class="k">Email</span><span class="v" id="mail-v"></span><a class="go" id="mail-a" href="#" hidden>Scrivi</a></li>
+          <li><span class="k">Sito web</span><span class="v" id="web-v"></span><a class="go" id="web-a" href="#" target="_blank" rel="noopener" hidden>Visita</a></li>
           <li><span class="k">LinkedIn</span><span class="v">pierluigi-zulianello</span><a class="go" id="li-a" href="https://www.linkedin.com/in/pierluigi-zulianello-1b5b6b433" target="_blank" rel="noopener">Apri</a></li>
         </ul>
         <div>
@@ -102,7 +104,7 @@ button{font:inherit;color:inherit}
 .sec .lead{color:var(--mute);margin:10px 0 0}
 .now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .now div{background:var(--card);padding:18px 20px}
-.now h3{font-size:19px;letter-spacing:-.01em}
+.now h3{font-size:19px;letter-spacing:-.01em;color:var(--blu)}
 .now p{margin:6px 0 0;font-size:15px}
 .now span{display:block;color:var(--mute);font-size:14px;margin-top:8px}
 @media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr)}.now{grid-template-columns:minmax(0,1fr)}}
@@ -133,8 +135,8 @@ button{font:inherit;color:inherit}
 .who b{display:block;font-weight:500;font-size:15px;line-height:1.3}
 .who small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
 .track{position:relative;height:22px;background:var(--plane);border-radius:3px}
-.fill{position:absolute;top:0;bottom:0;background:var(--ink);border-radius:3px}
-.fill.on{background:repeating-linear-gradient(135deg,var(--ink) 0 6px,color-mix(in srgb,var(--ink) 70%,var(--card)) 6px 9px)}
+.fill{position:absolute;top:0;bottom:0;background:var(--blu);border-radius:3px}
+.fill.on{background:repeating-linear-gradient(135deg,var(--blu) 0 6px,color-mix(in srgb,var(--blu) 60%,var(--card)) 6px 9px)}
 .yrs{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
 @media(max-width:600px){.axis{display:none}.bar{grid-template-columns:minmax(0,1fr);gap:6px}}
 </style>
@@ -147,7 +149,7 @@ button{font:inherit;color:inherit}
 
 <style>
 .edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
-.edu div{border-top:2px solid var(--ink);padding-top:12px}
+.edu div{border-top:2px solid var(--blu);padding-top:12px}
 .edu h3{font-size:18px;letter-spacing:-.01em}
 .edu p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .skills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
@@ -197,8 +199,9 @@ footer{font-size:14px;color:var(--mute)}
 const PROFILO = {
   nome: "Pierluigi",
   cognome: "Zulianello",
-  telefono: "+39 335 664 6396",
-  email: "pierluigi.zulianello.tm@gmail.com",
+  telefono: "+39 335 66 46 396",
+  email: "pierluigizulianello@itineraconsorzio.org",
+  sito: "https://www.consorzioitinera.com",
   url: "https://pierluigizulianello68.github.io/",
   titolo: "Presidente",
   azienda: "Consorzio Itinera",
@@ -219,6 +222,8 @@ function setContact(v, a, value, href, label) {
 }
 setContact("tel-v", "tel-a", PROFILO.telefono, "tel:" + telDigits, "da inserire");
 setContact("mail-v", "mail-a", PROFILO.email, "mailto:" + PROFILO.email, "da inserire");
+if (PROFILO.email) $("mail-v").innerHTML = PROFILO.email.replace("@", "<wbr>@");
+setContact("web-v", "web-a", PROFILO.sito && PROFILO.sito.replace(/^https?:\/\//, ""), PROFILO.sito, "da inserire");
 if (telDigits) { $("wa-a").href = "https://wa.me/" + telDigits.replace("+", ""); $("wa-a").hidden = false; $("wa-a").target = "_blank"; $("wa-a").rel = "noopener"; }
 
 const esc = s => String(s).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1");
@@ -231,6 +236,7 @@ function vcard() {
   if (telDigits) L.push("TEL;TYPE=CELL:" + telDigits);
   if (PROFILO.email) L.push("EMAIL;TYPE=INTERNET:" + PROFILO.email);
   L.push("ADR;TYPE=WORK:;;;" + esc(PROFILO.citta) + ";" + esc(PROFILO.regione) + ";;Italia");
+  if (PROFILO.sito) L.push("URL;TYPE=WORK:" + PROFILO.sito);
   L.push("URL:" + PROFILO.linkedin);
   if (pageUrl) L.push("URL:" + pageUrl);
   L.push("END:VCARD");
@@ -304,9 +310,10 @@ if (!inArtifact) {
 }
 
 $("copy").addEventListener("click", async () => {
-  const t = [fullName, "Presidente · Amministratore · Revisore contabile e della sostenibilità",
-    PROFILO.telefono && "Tel. " + PROFILO.telefono, PROFILO.email && "Email " + PROFILO.email,
-    "LinkedIn " + PROFILO.linkedin, pageUrl].filter(Boolean).join("\n");
+  const t = [fullName, PROFILO.titolo + " · " + PROFILO.azienda,
+    PROFILO.telefono && "Cel.: " + PROFILO.telefono, PROFILO.email && "Email: " + PROFILO.email,
+    PROFILO.sito && "Sito web: " + PROFILO.sito.replace(/^https?:\/\//, ""),
+    "LinkedIn: " + PROFILO.linkedin, pageUrl].filter(Boolean).join("\n");
   try { await navigator.clipboard.writeText(t); note("Contatti copiati negli appunti."); }
   catch (e) { note("Copia non riuscita: seleziona e copia il testo a mano."); }
 });
